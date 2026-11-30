@@ -3,7 +3,7 @@
   "name": "Roadster Dash",
   "short_name": "Roadster Dash",
   "description": "Jump, roll and boost through traffic in Roadster Dash.",
-  "start_url": "/",
+  "start_url": "/play.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",

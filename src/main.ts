@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import './globals.css';
 import { Engine } from '@core/Engine';
 import { GameLoop } from '@core/GameLoop';
 import { InputManager } from '@core/InputManager';
@@ -15,7 +14,6 @@ import { TrafficModelLoader } from '@utils/TrafficModelLoader';
 import { GraphicsManager, type GraphicsMode } from '@managers/GraphicsManager';
 import { CoinManager } from '@managers/CoinManager';
 import { SettingsManager } from '@managers/SettingsManager';
-import { AdManager } from '@managers/AdManager';
 
 type GameState = 'LOADING' | 'MENU' | 'COUNTDOWN' | 'PLAYING' | 'PAUSED' | 'GAME_OVER' | 'REVIVE_PROMPT';
 
@@ -37,9 +35,8 @@ class RoadsterDashGame {
   private readonly hud: HUD;
   private readonly graphics: GraphicsManager;
   private readonly settings: SettingsManager;
-  private readonly adManager: AdManager;
 
-  // ── Revive & Monetization State ─────────
+  // ── Second Chance State ─────────
   private revivesUsed = 0;
   private reviveTimer: ReturnType<typeof setInterval> | null = null;
 
@@ -125,20 +122,6 @@ class RoadsterDashGame {
       this._updateMenuStats();
     };
 
-    // ── Monetization & Ad System Wiring ─────
-    let wasMutedBeforeAd = false;
-    this.adManager = new AdManager({
-      onAdStart: () => {
-        wasMutedBeforeAd = this.audio.isMuted;
-        this.audio.setMuted(true);
-      },
-      onAdEnd: () => {
-        if (!wasMutedBeforeAd) {
-          this.audio.setMuted(false);
-        }
-      },
-    });
-
     // ── Player Thruster & Stunt Events Wiring ──
     this.player.events = {
       onPuff: () => {
@@ -158,10 +141,6 @@ class RoadsterDashGame {
         if (speed > 10) {
           this.hud.flash(80);
         }
-      },
-      onTrick: (name, bonus) => {
-        this.hud.showPopup(`${name.toUpperCase()} +${bonus}`);
-        this.audio.playStreakChime(this.score.comboMultiplier);
       },
       onNoAir: () => {
         this.hud.flashNoAir();
@@ -187,9 +166,7 @@ class RoadsterDashGame {
     if (retryBtn) {
       retryBtn.addEventListener('click', () => {
         this.audio.playClick();
-        this.adManager.recordGameOverAndCheckInterstitial().then(() => {
-          this._startCountdown();
-        });
+        this._startCountdown();
       });
     }
 
@@ -197,9 +174,7 @@ class RoadsterDashGame {
     if (goMenuBtn) {
       goMenuBtn.addEventListener('click', () => {
         this.audio.playClick();
-        this.adManager.recordGameOverAndCheckInterstitial().then(() => {
-          this._showMenu();
-        });
+        this._showMenu();
       });
     }
 
@@ -371,7 +346,6 @@ class RoadsterDashGame {
     this.hud.showMenu();
     this.audio.stopAll();
     this.speedLines.reset();
-    this.adManager.initBanners();
   }
 
   private _updateMenuStats(): void {
@@ -498,7 +472,7 @@ class RoadsterDashGame {
     this.speedLines.reset();
     this.hud.flash(250);
 
-    // If player hasn't used a revive this run, offer the Second Chance Rewarded Ad!
+    // Offer one second chance per run.
     if (this.revivesUsed === 0) {
       this.state = 'REVIVE_PROMPT';
       setTimeout(() => {
@@ -540,23 +514,13 @@ class RoadsterDashGame {
     }
     this.hud.hideReviveModal();
 
-    this.adManager.showRewardedAd(
-      'revive',
-      () => {
-        // Player completed ad -> Revive on road!
-        this.revivesUsed++;
-        this.player.revive();
-        this.pool.clearTrafficAhead(this.player.mesh.position.z, 60);
-        this.audio.playCoin();
-        this.hud.showPopup('REVIVED! 3S SHIELD ACTIVE 🛡️');
-        this.state = 'PLAYING';
-        this.audio.playEngine();
-      },
-      () => {
-        // Ad dismissed or declined
-        this._finishGameOver();
-      }
-    );
+    this.revivesUsed++;
+    this.player.revive();
+    this.pool.clearTrafficAhead(this.player.mesh.position.z, 60);
+    this.audio.playCoin();
+    this.hud.showPopup('REVIVED! 3S SHIELD ACTIVE 🛡️');
+    this.state = 'PLAYING';
+    this.audio.playEngine();
   }
 
   private _dismissReviveAndFinishGameOver(): void {
@@ -582,18 +546,12 @@ class RoadsterDashGame {
       this.score.careerCoins
     );
 
-    // Setup Rewarded Double Coins button
     this.hud.setupDoubleCoinsButton(this.score.coins, () => {
-      this.adManager.showRewardedAd('double_coins', () => {
-        const gained = this.score.doubleCoins();
-        this.audio.playCoin();
-        this.hud.setDoubleCoinsClaimed(this.score.coins, this.score.careerCoins);
-        this.hud.showPopup(`TOKENS DOUBLED! +${gained} 🪙`);
-      });
+      const gained = this.score.doubleCoins();
+      this.audio.playCoin();
+      this.hud.setDoubleCoinsClaimed(this.score.coins, this.score.careerCoins);
+      this.hud.showPopup(`TOKENS DOUBLED! +${gained} 🪙`);
     });
-
-    // Refresh banner units
-    this.adManager.initBanners();
   }
 
   // ── Fixed Timestep Update ───────────────
@@ -835,5 +793,13 @@ class RoadsterDashGame {
 
 // ── Bootstrap on DOM load ─────────────────
 window.addEventListener('DOMContentLoaded', () => {
-  new RoadsterDashGame();
+  try {
+    document.getElementById('startup-help')!.hidden = true;
+    document.querySelector<HTMLElement>('.loading-box')!.hidden = false;
+    new RoadsterDashGame();
+  } catch (error) {
+    console.error('Roadster Dash could not start', error);
+    const loading = document.getElementById('loading')!;
+    loading.innerHTML = '<div class="game-error"><h1>The game could not start</h1><p>Roadster Dash needs WebGL 2. Check that graphics acceleration is enabled in your browser, then reload.</p><a href="/faq.html">Troubleshoot the game</a> · <a href="/">Back to home</a></div>';
+  }
 });

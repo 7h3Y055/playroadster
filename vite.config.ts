@@ -3,6 +3,9 @@ import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
   base: './',
+  build: {
+    rolldownOptions: { input: ['index.html', 'play.html'] },
+  },
   resolve: {
     alias: {
       '@core': fileURLToPath(new URL('./src/core', import.meta.url)),

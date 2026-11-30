@@ -48,8 +48,9 @@ export class ScoreManager {
 
   /** Called each fixed tick with distance traveled this tick */
   public addDistance(delta: number): void {
+    const previousMeters = Math.floor(this.distance);
     this.distance += delta;
-    this.score += Math.floor(delta);
+    this.score += Math.floor(this.distance) - previousMeters;
     this.events.onScoreChange?.(this.score);
   }
 
@@ -58,7 +59,7 @@ export class ScoreManager {
     const bonus = NEAR_MISS_BONUS * this.comboMultiplier;
     this.score += bonus;
     this.comboCount++;
-    this._extendCombo();
+    this._extendCombo(bonus);
     this._addFever(10);
     this.events.onNearMiss?.(bonus);
     this.events.onScoreChange?.(this.score);
@@ -69,7 +70,7 @@ export class ScoreManager {
     const bonus = FLIP_BONUS * this.comboMultiplier;
     this.score += bonus;
     this.comboCount++;
-    this._extendCombo();
+    this._extendCombo(bonus);
     this._addFever(15);
     this.events.onTrick?.(name, bonus);
     this.events.onScoreChange?.(this.score);
@@ -87,7 +88,7 @@ export class ScoreManager {
     return bonus;
   }
 
-  /** Double coins collected this run from rewarded ad */
+  /** Claim the optional end-of-run token bonus */
   public doubleCoins(): number {
     const gained = this.coins;
     this.coins += gained;
@@ -132,13 +133,13 @@ export class ScoreManager {
     }
   }
 
-  private _extendCombo(): void {
+  private _extendCombo(bonus: number): void {
     const wasInactive = this.comboTimer <= 0;
     this.comboTimer = COMBO_WINDOW;
     if (this.comboCount > 1 && this.comboMultiplier < MAX_MULTIPLIER) {
       this.comboMultiplier = Math.min(MAX_MULTIPLIER, 1 + Math.floor(this.comboCount / 2));
     }
-    this.comboTotalBonus += NEAR_MISS_BONUS * this.comboMultiplier;
+    this.comboTotalBonus += bonus;
     if (wasInactive) {
       this.events.onComboStart?.(this.comboMultiplier);
     }

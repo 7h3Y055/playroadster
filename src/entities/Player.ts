@@ -25,7 +25,6 @@ export interface PlayerEvents {
   onBoost?: () => void;
   onSlam?: () => void;
   onLand?: (speed: number) => void;
-  onTrick?: (name: string, bonus: number) => void;
   onNoAir?: () => void;
 }
 
@@ -470,11 +469,9 @@ export class Player implements Updatable {
       const isRoll = this.trick.type === 'barrel';
       const reward = isRoll ? 40 : 10;
       const trickName = isRoll ? 'Barrel roll' : 'Front flip';
-      const trickBonus = isRoll ? 500 : 200;
 
       this.air = Math.min(this.airCapacity, this.air + reward);
       this.justCompletedTrick = trickName;
-      this.events.onTrick?.(trickName, trickBonus);
     }
     this.isRolling = false;
     this.isFlipping = false;

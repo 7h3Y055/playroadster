@@ -105,7 +105,8 @@ export class InputManager {
 
   // ── Keyboard ──────────────────────────────────
   private _onKeyDown = (e: KeyboardEvent): void => {
-    if (e.repeat) return;
+    if (e.repeat || (e.target instanceof Element && e.target.closest('input, select, textarea'))) return;
+    if (e.code === 'Space' && e.target instanceof Element && e.target.closest('button:focus-visible, a:focus-visible')) return;
     this.keysDown.add(e.code);
 
     switch (e.code) {
@@ -175,8 +176,8 @@ export class InputManager {
       }
     }, InputManager.LONG_PRESS_DELAY);
 
-    // Tap = action for menus / play / retry
-    this.edgeAction = true;
+    // Let menu controls handle their own tap without also starting a run.
+    this.edgeAction = !(e.target instanceof Element && e.target.closest('a, button, input, label, #settings-modal'));
   };
 
   private _onTouchMove = (e: TouchEvent): void => {
