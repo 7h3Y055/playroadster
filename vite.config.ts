@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 export default defineConfig({
   base: './',
   build: {
-    rolldownOptions: { input: ['index.html', 'play.html'] },
+    rolldownOptions: { input: ['index.html', 'play.html', 'daily-drive.html'] },
   },
   resolve: {
     alias: {

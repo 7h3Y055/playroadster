@@ -51,3 +51,5 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .92r
   header { gap: .55rem 1rem; }
   nav { font-size: .92rem; }
 }
+
+.play-options { display: grid; flex-shrink: 0; text-align: center; gap: .7rem; }

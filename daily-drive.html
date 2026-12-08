@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#160f1b" />
+    <title>Daily Drive · Roadster Dash lane puzzle</title>
+    <meta name="description" content="Plan an eight-gate drive across three lanes. Pick up tokens, spot dead ends and replay today's Roadster Dash puzzle to find the best route." />
+    <link rel="canonical" href="https://play-roadster.live/daily-drive.html" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/home.css" />
+    <link rel="stylesheet" href="/src/daily-drive.css" />
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="/">Roadster Dash</a>
+      <nav aria-label="Main"><a href="/play.html">3D runner</a><a href="/how-to-play.html">Driving guide</a><a href="/faq.html">Player help</a></nav>
+    </header>
+    <main class="daily">
+      <h1>Daily Drive</h1>
+      <p class="intro">Eight gates. Three lanes. How many tokens can you bring to the finish?</p>
+      <div class="drive-layout">
+        <section aria-labelledby="map-title">
+          <h2 id="map-title">Route map</h2>
+          <p>Start in the centre and read down. At each gate, stay in your lane or cross one lane. A token is worth one point. A barrier blocks the lane.</p>
+          <div id="puzzle" hidden>
+            <div class="map-tools"><label for="drive-date">Choose a route</label><select id="drive-date"></select></div>
+            <table class="road"><caption id="map-date"></caption>
+              <thead><tr><th scope="col">Gate</th><th scope="col">Left</th><th scope="col">Centre</th><th scope="col">Right</th></tr></thead>
+              <tbody id="route-grid"></tbody>
+            </table>
+            <p class="legend">● Token &nbsp; ▧ Barrier &nbsp; · Open &nbsp; ✓ Your route</p>
+            <div id="lane-controls" aria-label="Choose your lane">
+              <button type="button" data-lane="0">Left</button><button type="button" data-lane="1">Centre</button><button type="button" data-lane="2">Right</button>
+            </div>
+            <p id="road-status" role="status" aria-live="polite"></p>
+            <div class="history"><button id="undo" type="button">Undo move</button><button id="retry" type="button">Start over</button></div>
+          </div>
+          <noscript><p>Enable JavaScript to drive the daily map. The practice gate below works on paper.</p></noscript>
+        </section>
+        <aside>
+          <section id="scorecard" hidden aria-labelledby="score-title">
+            <h2 id="score-title">Your scorecard</h2>
+            <dl><div><dt>Tokens</dt><dd id="earned">0</dd></div><div><dt>Possible</dt><dd id="possible">—</dd></div><div><dt>Best finish</dt><dd id="record">—</dd></div></dl>
+            <details id="solution" hidden><summary>Review your drive</summary><p id="debrief"></p><h3>One best route</h3><p id="best-path"></p></details>
+          </section>
+          <h2>Read one gate ahead</h2>
+          <p>Suppose the first gate offers a token on the left and an open centre. At the second gate only the right lane is open. Which first move gets you through?</p>
+          <details><summary>Check the practice answer</summary><p>Stay in the centre, then move right. Taking the left token would leave you two lanes away from the only opening. On longer routes, work backwards from a gate with two barriers to find the lanes that can reach it.</p></details>
+          <h2>Play another route</h2>
+          <p>Everyone gets the same map for a given UTC date. Choose from the seven most recent UTC dates to revisit a tricky finish. Your best completed score for each date stays in this browser. Undo a move to explore a different line.</p>
+        </aside>
+      </div>
+    </main>
+    <footer><span>Roadster Dash · Youssef Bouchmama</span><nav aria-label="Footer"><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav></footer>
+    <script type="module" src="/src/daily-drive.ts"></script>
+  </body>
+</html>

@@ -278,6 +278,7 @@
       <a href="/" class="brand">ROADSTER <span>DASH</span></a>
       <ul class="nav-links">
         <li><a href="/play.html">Game</a></li>
+        <li><a href="/daily-drive.html">Daily Drive</a></li>
         <li><a href="/about.html" class="active">About</a></li>
         <li><a href="/how-to-play.html">How to Play</a></li>
         <li><a href="/faq.html">FAQ</a></li>
@@ -297,6 +298,12 @@
       <p>The traffic generator chooses a formation, then checks whether each intended lane already has a nearby car. For an overtaking pair, it tries to put a faster car 16 metres behind a slower one in the next lane. If the pair will not fit, the generator tries a single car. That is why two runs can feel different even at the same distance.</p>
       <h2>Why an empty tank changes your steering</h2>
       <p>The car has three lane positions. On the ground, a powered lane change takes 0.15 seconds. An empty tank still lets you steer, but the same movement takes 0.35 seconds. At the starting road speed of 40 metres per second, the road travels about 6 metres during the powered move and 14 during the unassisted one. That difference matters when you leave a turn late.</p>
+      <h2>Development notes</h2>
+      <h3><time datetime="2026-12-08">8 December 2026</time> · Building Daily Drive</h3>
+      <p>The runner asks you to spot a gap while the road is moving. In <a href="/daily-drive.html">Daily Drive</a>, all eight gates are visible from the start. You can undo a move and see exactly where chasing a token cut off your next lane.</p>
+      <p>Each UTC date sets the starting number for the map generator. To score a candidate map, the solver carries forward the highest token count that can reach each of the three lanes. A blocked lane drops out. That leaves at most three scores to compare at each gate, even when several paths reach the same square. The best finish becomes the target shown on the scorecard.</p>
+      <h3><time datetime="2026-11-30">30 November 2026</time> · Checking the scoring guide</h3>
+      <p>The <a href="/#workshop-title">combo workshop</a> uses the runner’s score logic so you can study a chain one move at a time. We also corrected distance scoring so fractions of a metre carry into the next update. Previously a slow run could cover ground without earning its full distance score.</p>
       <div class="actions"><a href="/play.html" class="btn-play">Play Roadster Dash</a><a href="/how-to-play.html" class="btn-guide">Read the driving guide →</a></div>
     </main>
 

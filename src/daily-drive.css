@@ -1,0 +1,26 @@
+.daily { padding: clamp(1.3rem, 4vw, 3.5rem) 0 4rem; }
+.daily h1 { font-size: clamp(2.8rem, 7vw, 5.8rem); line-height: 1; letter-spacing: -.06em; }
+.intro { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.drive-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: clamp(2rem, 6vw, 6rem); margin-top: 2rem; }
+.daily h2 { font-size: 1.55rem; }
+.daily aside > h2 { margin-top: 2rem; }
+#scorecard { border-top: 2px solid var(--accent); padding-block: 1rem; }
+#scorecard dl { margin: 1.1rem 0 .6rem; }
+.map-tools, .history { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+.map-tools select, .history button, #lane-controls button { font: inherit; border-radius: .35rem; border: 1px solid #826572; color: inherit; padding: .55rem .8rem; background: #392a3c; }
+.road { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; background: #211824; }
+.road caption { text-align: left; font-weight: 700; padding-bottom: .5rem; }
+.road th, .road td { padding: .21rem; border-bottom: 1px solid #564454; }
+.road th { font-size: .9rem; }
+.road td { color: var(--muted); font: bold 1.1rem/1.4 ui-monospace, monospace; }
+.road [data-tile="o"] { color: #ffd389; }
+.road [data-tile="#"] { color: #e4999c; }
+.road .next { outline: 2px solid #ffb98d; outline-offset: -2px; background: #362735; }
+.road .driven { background: #234642; color: #b6fff4; }
+#lane-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+#lane-controls button { background: var(--accent); color: #24131d; font-weight: 700; }
+.daily button:disabled { opacity: .45; cursor: default; }
+.daily summary { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.legend, .history { font-size: .9rem; }
+#road-status { min-height: 3.2em; }
+@media (max-width: 720px) { .drive-layout { grid-template-columns: 1fr; } }

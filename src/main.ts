@@ -800,6 +800,6 @@ window.addEventListener('DOMContentLoaded', () => {
   } catch (error) {
     console.error('Roadster Dash could not start', error);
     const loading = document.getElementById('loading')!;
-    loading.innerHTML = '<div class="game-error"><h1>The game could not start</h1><p>Roadster Dash needs WebGL 2. Check that graphics acceleration is enabled in your browser, then reload.</p><a href="/faq.html">Troubleshoot the game</a> · <a href="/">Back to home</a></div>';
+    loading.innerHTML = '<div class="game-error"><h1>The game could not start</h1><p>Roadster Dash needs WebGL 2. Check that graphics acceleration is enabled in your browser, then reload.</p><a href="/daily-drive.html">Play Daily Drive without WebGL</a> · <a href="/faq.html">Troubleshoot the game</a> · <a href="/">Back to home</a></div>';
   }
 });
